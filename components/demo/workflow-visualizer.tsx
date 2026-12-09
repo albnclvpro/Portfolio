@@ -86,6 +86,8 @@ interface WorkflowVisualizerProps {
   status: DemoStatus;
   /** Id du titre SVG (accessibilité) — doit être unique par instance. */
   titleId: string;
+  /** Début du titre accessible ; par défaut « Schéma du workflow n8n ». */
+  label?: string;
 }
 
 /**
@@ -97,6 +99,7 @@ export default function WorkflowVisualizer({
   workflow,
   status,
   titleId,
+  label = "Schéma du workflow n8n",
 }: WorkflowVisualizerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [prevStatus, setPrevStatus] = useState(status);
@@ -132,7 +135,7 @@ export default function WorkflowVisualizer({
       {/* Enfant texte unique obligatoire : avec plusieurs nœuds texte, le
           <title> SVG produit un mismatch d'hydratation (React 19 / SSR). */}
       <title id={titleId}>
-        {`Schéma du workflow n8n : ${workflow.nodes.map((n) => n.label).join(" → ")}`}
+        {`${label} : ${workflow.nodes.map((n) => n.label).join(" → ")}`}
       </title>
 
       {workflow.edges.map((edge) => {

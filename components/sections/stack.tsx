@@ -13,8 +13,8 @@ const categories = [
     tools: ["Claude", "GPT", "Gemini", "Mistral", "RAG", "Supabase + pgvector"],
   },
   {
-    name: "build_&_vibe_coding",
-    tools: ["Claude Code", "Lovable", "Bolt", "Next.js", "TypeScript"],
+    name: "dev_assiste_par_ia",
+    tools: ["Claude Code", "Codex", "Next.js", "TypeScript", "Rust"],
   },
   {
     name: "data_&_outils",
@@ -34,7 +34,7 @@ export default function Stack() {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
-        index="05"
+        index="06"
         kicker="stack_methodes"
         title="Outils et méthodes."
         description="Le bon outil pour le bon problème — et des workflows pensés pour durer : versionnés, documentés, monitorés."

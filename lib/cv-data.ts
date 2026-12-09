@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Nœuds du CV orbital — contenu extrait de AlbanCalvo_CV_IA_Automatisation.pdf. */
+/** Nœuds du CV orbital : contenu aligné sur le CV IA v2 du 2026-12-09 (public/AlbanCalvo_CV.pdf). */
 
 export type CvNodeStatus = "acquis" | "en cours";
 
@@ -33,7 +33,7 @@ export const cvNodes: CvNode[] = [
     title: "Infra & Cloud",
     period: "2020 — 2025",
     summary:
-      "5 ans d'administration systèmes & réseaux en production, de la PME au groupe (500 serveurs).",
+      "6 ans d'administration systèmes & réseaux en production, de la PME au groupe (500 serveurs).",
     details: [
       "Azure AD, Active Directory, GPO, Office 365",
       "Windows Server, Linux, VMware, Hyper-V, Citrix",
@@ -94,14 +94,14 @@ export const cvNodes: CvNode[] = [
   },
   {
     id: 5,
-    title: "Vibe coding",
+    title: "Dév. assisté par IA",
     period: "2025 — auj.",
     summary:
-      "Des interfaces web complètes sans code traditionnel — ce portfolio en est un exemple.",
+      "Des outils complets construits avec des agents de code, encadrés : relus, testés, sans secret dans le code.",
     details: [
-      "Claude Code, Lovable, Bolt",
-      "App web : front vibe-codé + Supabase, auth Google OAuth2",
-      "API REST, webhooks, MCP côté back",
+      "Claude Code et Codex, 15 agents de relecture",
+      "Détection de secrets avant chaque commit",
+      "Supabase, RLS, webhooks, MCP",
     ],
     icon: Code2,
     relatedIds: [3, 4],
@@ -111,25 +111,25 @@ export const cvNodes: CvNode[] = [
   {
     id: 6,
     title: "TalcoLR",
-    period: "jan. 2026 — jan. 2027",
+    period: "janv. — oct. 2026",
     summary:
-      "Responsable IA & Automatisation en alternance : la transformation IA d'une organisation, en vrai.",
+      "Responsable IA & automatisation en alternance : des agents IA sur des cas métiers réels.",
     details: [
-      "Déploiement d'agents IA sur des cas métiers réels",
-      "Automatisation de processus et adoption par les équipes",
-      "Veille stratégique : modèles, investissements, réglementation",
+      "Assistant RAG d'appels d'offres : environ 60 % de temps gagné par réponse",
+      "Chatbot vocal de fin d'intervention : une soirée de rédaction gagnée",
+      "Agents IA avec n8n et Supabase, accompagnement des équipes",
     ],
     icon: Briefcase,
     relatedIds: [3, 7, 8],
-    status: "en cours",
+    status: "acquis",
     mastery: 75,
   },
   {
     id: 7,
     title: "Oreegami",
-    period: "2025 — 2026",
+    period: "2025 — janv. 2027",
     summary:
-      "Chef de projet IA & No-Code — Product Builder IA, titre RNCP niveau 6 en alternance.",
+      "Chef de projet IA & no-code, titre RNCP niveau 6.",
     details: [
       "Gestion de projet IA de bout en bout",
       "Après une licence Admin Sys & Réseau (2021) et un BTS GMSI (2020)",

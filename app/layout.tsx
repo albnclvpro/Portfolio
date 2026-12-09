@@ -27,13 +27,13 @@ const clashDisplay = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Alban Calvo — AI Automation Engineer | n8n Expert",
+  title: "Alban Calvo · Consultant intégration IA, socle infra",
   description:
-    "Responsable IA & Automatisation. Agents IA, workflows n8n, RAG et automatisation no-code/low-code. Démos live intégrées : chaque interaction déclenche un vrai workflow.",
+    "Consultant intégration IA à Montpellier : cadrer le besoin, déployer sur une infrastructure sûre (modèles locaux ou souverains, RGPD), former les équipes. Réalisations et démos n8n en direct.",
   openGraph: {
-    title: "Alban Calvo — AI Automation Engineer",
+    title: "Alban Calvo · Consultant intégration IA, socle infra",
     description:
-      "Agents IA, workflows n8n, RAG et automatisation no-code/low-code. Portfolio avec démos live.",
+      "Réalisations (agents IA, RAG souverain, supervision d'infra) et démos n8n en direct.",
     locale: "fr_FR",
     type: "website",
   },

@@ -3,22 +3,22 @@ import SectionHeading from "@/components/sections/section-heading";
 
 const timeline = [
   {
-    period: "2019 — 2024",
+    period: "2020 — 2025",
     title: "Administrateur systèmes & réseaux",
     detail:
-      "5 ans en production : Windows/Linux, Azure AD, Fortinet, Veeam. Des infrastructures qui n'ont pas le droit de tomber.",
+      "Six ans en production, de la PME au groupe de 500 serveurs : Windows et Linux, Azure AD, Fortinet, sauvegardes Veeam immuables, PRA et migrations de datacenter.",
   },
   {
-    period: "2025",
-    title: "Reconversion IA & no-code",
+    period: "2025 — janv. 2027",
+    title: "Spécialisation IA & no-code",
     detail:
-      "Formation Oreegami — Product Builder IA & No-Code (RNCP niveau 6). n8n, Make, LLM, RAG, conformité RGPD / EU AI Act.",
+      "Formation Oreegami, chef de projet IA & no-code (RNCP niveau 6) : n8n, Make, LLM, RAG, conformité RGPD et AI Act.",
   },
   {
-    period: "2026 — 2027",
-    title: "Responsable IA & Automatisation — TalcoLR",
+    period: "janv. — oct. 2026",
+    title: "Responsable IA & automatisation, TalcoLR",
     detail:
-      "En alternance : conception d'agents IA et de workflows n8n en production, de l'idée au monitoring.",
+      "En alternance. Assistant RAG d'appels d'offres pour les commerciaux : environ 60 % de temps gagné par réponse. Chatbot vocal de rapports de fin d'intervention pour les techniciens.",
   },
 ];
 
@@ -26,7 +26,7 @@ const pillars = [
   {
     title: "Fiabilité de prod",
     detail:
-      "Un workflow, ça se monitore, ça se documente et ça prévoit l'échec. Réflexes hérités de 5 ans d'astreinte.",
+      "Un workflow, ça se surveille, ça se documente et ça prévoit l'échec. Des réflexes hérités de six ans de production.",
   },
   {
     title: "Culture réseau & sécurité",
@@ -36,7 +36,7 @@ const pillars = [
   {
     title: "Conformité par défaut",
     detail:
-      "RGPD et EU AI Act intégrés dès la conception — pas rattrapés après coup.",
+      "RGPD et AI Act intégrés dès la conception, avec des modèles locaux ou souverains quand les données le demandent.",
   },
 ];
 
@@ -44,10 +44,10 @@ export default function About() {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
       <SectionHeading
-        index="01"
+        index="03"
         kicker="a_propos"
         title="De l'infrastructure aux agents IA."
-        description="On ne confie pas ses automatisations à quelqu'un qui découvre la production. Avant de construire des agents IA, j'ai passé cinq ans à maintenir des systèmes que personne ne devait voir tomber — c'est exactement cette exigence que j'applique aux workflows."
+        description="Avant de construire des agents IA, j'ai passé six ans à maintenir des systèmes en production. J'applique la même exigence à l'IA : cadrer, déployer sur une infrastructure sûre, puis former les équipes."
       />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">

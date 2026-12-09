@@ -6,9 +6,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
+  { href: "#realisations", label: "Réalisations" },
+  { href: "#demos", label: "Démos live" },
   { href: "#a-propos", label: "À propos" },
   { href: "#cv", label: "CV" },
-  { href: "#demos", label: "Démos live" },
   { href: "#cas", label: "Cas concrets" },
   { href: "#stack", label: "Stack" },
 ];

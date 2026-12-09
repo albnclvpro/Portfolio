@@ -22,8 +22,8 @@ export default function SiteFooter() {
           </nav>
         </div>
         <p>
-          Construit avec Next.js, Tailwind et n8n —{" "}
-          <span className="text-primary-ink">vibe coded</span>, vérifié à la main.
+          Construit avec Next.js, Tailwind et n8n,{" "}
+          <span className="text-primary-ink">développé avec l&apos;IA</span>, relu et testé.
         </p>
       </div>
     </footer>
