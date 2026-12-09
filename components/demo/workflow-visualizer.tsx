@@ -34,7 +34,7 @@ const nodeStyles: Record<NodeVisual, { rect: string; label: string; sublabel: st
   idle: {
     rect: "fill-card stroke-border",
     label: "fill-muted-foreground",
-    sublabel: "fill-muted-foreground/70",
+    sublabel: "fill-muted-foreground",
   },
   done: {
     rect: "fill-card stroke-foreground",

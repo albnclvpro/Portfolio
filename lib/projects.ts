@@ -106,7 +106,7 @@ export const mainProjects: Project[] = [
     title: "Assistant IA souverain pour une PME",
     status: "en cours",
     summary:
-      "Un assistant fermé, sur le modèle des assistants grand public, qui tourne sur du matériel maîtrisé avec un modèle local. Il répond à partir des mails et des fichiers de l'entreprise, cite ses sources et ne montre à chacun que ce qu'il a le droit de voir. Démonstrateur sur un corpus fictif ; première brique en place : la passerelle authentifiée vers le modèle, couverte par 124 tests.",
+      "Un assistant IA fermé pour une PME, sur un corpus fictif, avec un modèle local hébergé sur une infrastructure maîtrisée. La première brique est en place : une passerelle authentifiée vers le modèle. La recherche dans les mails et les fichiers, les citations de sources et le filtrage des documents par utilisateur restent à réaliser.",
     stack: ["Ollama", "Open WebUI", "FastAPI", "JWT", "RAG"],
     visual: {
       kind: "schema",
@@ -129,7 +129,7 @@ export const mainProjects: Project[] = [
         ],
       ),
     },
-    note: "Aucune donnée ne quitte l'infrastructure.",
+    note: "Architecture cible : modèle et corpus hébergés sur une infrastructure maîtrisée.",
   },
   {
     id: "anon-gateway",
@@ -172,7 +172,7 @@ export const hermesTeams: Project[] = [
     title: "Emploi",
     status: "en production",
     summary:
-      "Un script lit chaque jour environ 300 offres sur six sources et en retient une sélection. Un agent rédige les candidatures, un autre prépare la prospection. Un service séparé, seul à détenir l'accès à la messagerie, n'envoie qu'après ma validation, 15 mails par jour au plus.",
+      "Un script lit chaque jour environ 300 offres sur six sources et en retient une sélection. Un agent rédige les candidatures, un autre prépare la prospection. Un service séparé, seul à détenir l'accès à la messagerie, n'envoie qu'après ma validation.",
     stack: ["Python", "Mistral", "Discord"],
     visual: {
       kind: "schema",
@@ -184,7 +184,7 @@ export const hermesTeams: Project[] = [
           ["cand", "Candidatures", "agent", 37.5, 84],
           ["brouillon", "Brouillon", "Discord", 62.5, 50],
           ["ok", "Validation", "Alban", 87, 16],
-          ["envoi", "Envoi", "15 / jour max", 87, 84],
+          ["envoi", "Envoi", "après accord", 87, 84],
         ],
         [
           ["offres", "veille"],
@@ -306,7 +306,7 @@ export const hermesTeams: Project[] = [
     title: "Experts",
     status: "à la demande",
     summary:
-      "Juriste et DPO, auditeur sécurité, automaticien : des agents appelés par les autres équipes pour un avis sur un point de conformité, une configuration ou un workflow.",
+      "L'équipe réunit des agents juriste et DPO, auditeur sécurité et automaticien. Les autres équipes les appellent pour un avis sur un point de conformité, une configuration ou un workflow.",
     stack: ["Mistral", "RGPD", "Sécurité"],
     visual: {
       kind: "schema",
