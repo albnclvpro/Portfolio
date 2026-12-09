@@ -36,7 +36,7 @@ const links = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/alban-calvo",
+    href: "https://www.linkedin.com/in/alban-calvo-7ba919158/",
     icon: LinkedinIcon,
   },
 ];
