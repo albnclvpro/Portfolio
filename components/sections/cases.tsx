@@ -10,7 +10,7 @@ const caseIcons = { rss: Rss, bot: Bot, paw: PawPrint, chart: ChartNoAxesCombine
 /** Grille d'études de cas : même gabarit « fichier » que la vitrine RAG. */
 export default function Cases() {
   return (
-    <div className="mt-12 grid gap-6 lg:grid-cols-2">
+    <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
       {cases.map((c) => {
         const Icon = caseIcons[c.icon];
         return (
