@@ -1,6 +1,6 @@
 # Vitrine des réalisations en tête du portfolio
 
-Statut : validée par Alban (2026-12-09). Niveau 2 (refonte de la page d'accueil, sans refonte de la DA).
+Statut : livrée (2026-12-10, commit 8603439 en production). Validée par Alban le 2026-12-09. Niveau 2 (refonte de la page d'accueil, sans refonte de la DA).
 
 ## Problème
 Un recruteur qui ouvre alban-calvo-automations.website lit d'abord l'accroche, le « à propos » et le CV orbital avant de voir ce qu'Alban a fait. Alban veut l'inverse : ce qu'il a construit d'abord, les démos ensuite, le reste après. Positionnement à refléter : consultant intégration IA avec socle infra (cadrer, déployer sur une infra sûre, former).
