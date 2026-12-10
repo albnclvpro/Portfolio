@@ -16,6 +16,7 @@ interface OrbitProps<T> {
   /** Presentational preview; interaction is handled by the tile's button. */
   renderTile: (item: T, state: TileState) => ReactNode;
   renderDetail: (item: T) => ReactNode;
+  detailActionLabel?: string;
 }
 
 const preference = "(prefers-reduced-motion: reduce)";
@@ -29,7 +30,7 @@ const serverMotion = () => true;
 const wrap = (index: number, count: number) => count ? ((index % count) + count) % count : 0;
 const controlClass = "min-h-11 rounded-lg border border-border bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
 
-function Tile({ angle, offset, radius, orbit, active, label, children, buttonRef, onSelect, expanded, detailId }: {
+function Tile({ angle, offset, radius, orbit, active, label, children, buttonRef, onSelect, expanded, detailId, detailActionLabel }: {
   angle: MotionValue<number>;
   offset: number;
   radius: number;
@@ -41,6 +42,7 @@ function Tile({ angle, offset, radius, orbit, active, label, children, buttonRef
   onSelect: (timeStamp: number) => void;
   expanded: boolean;
   detailId: string;
+  detailActionLabel?: string;
 }) {
   const radians = (rotation: number) => (offset - rotation) * Math.PI / 180;
   const x = useTransform(angle, (rotation) => Math.sin(radians(rotation)) * radius);
@@ -65,22 +67,22 @@ function Tile({ angle, offset, radius, orbit, active, label, children, buttonRef
             ref={buttonRef}
             type="button"
             tabIndex={active ? 0 : -1}
-            aria-label={active ? `Ouvrir ${label}` : `Afficher ${label}`}
+            aria-label={active ? detailActionLabel ? `${detailActionLabel} : ${label}` : `Ouvrir ${label}` : `Afficher ${label}`}
             aria-expanded={active ? expanded : undefined}
             aria-controls={active && expanded ? detailId : undefined}
             onClick={(event) => onSelect(event.timeStamp)}
             className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
           >
-            <span className="sr-only">{active ? "Voir les détails" : "Passer devant"}</span>
+            <span className="sr-only">{active ? detailActionLabel ?? "Voir les détails" : "Passer devant"}</span>
           </button>
-          <p aria-hidden="true" className="px-2 py-3 text-center text-xs text-primary-ink">{active ? "Voir les détails" : "Passer devant"}</p>
+          <p aria-hidden="true" className="px-2 py-3 text-center text-xs text-primary-ink">{active ? detailActionLabel ?? "Voir les détails" : "Passer devant"}</p>
         </div>
       </div>
     </motion.div>
   );
 }
 
-export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, renderDetail }: OrbitProps<T>) {
+export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, renderDetail, detailActionLabel }: OrbitProps<T>) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
@@ -274,6 +276,7 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
             label={getLabel(item)}
             expanded={detailKey === getKey(item)}
             detailId={detailId}
+            detailActionLabel={detailActionLabel}
             buttonRef={(node) => { buttons.current[index] = node; }}
             onSelect={(timeStamp) => {
               if (timeStamp - lastSwipe.current < 400) return;
