@@ -69,6 +69,21 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="border-b border-border bg-surface p-4">
+        {project.cover && (
+          <figure className="mb-4">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              width={project.cover.width}
+              height={project.cover.height}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="h-36 w-full rounded-lg border border-border object-cover"
+            />
+            <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              {project.cover.credit}
+            </figcaption>
+          </figure>
+        )}
         <ProjectVisual project={project} />
         {project.note && (
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">

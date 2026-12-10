@@ -38,6 +38,8 @@ export interface Project {
   visual: ProjectVisual;
   /** Légende sous le visuel. */
   note?: string;
+  /** Photo d'illustration libre de droits, en bandeau au-dessus du visuel. Jamais présentée comme une capture. */
+  cover?: { src: string; width: number; height: number; alt: string; credit: string };
 }
 
 type NodeSpec = [id: string, label: string, sublabel: string, x: number, y: number];
@@ -78,27 +80,13 @@ export const mainProjects: Project[] = [
       "Chaque carte lance un agent (Claude Code ou Codex) dans un espace de travail isolé, avec un circuit plan, approbation, développement, tests, relecture et validation. On suit en direct les outils appelés et le coût de chaque carte. Je l'ai réécrit en Rust après avoir audité l'outil open source d'origine, jugé trop permissif.",
     stack: ["Rust", "axum", "SQLite", "PWA", "WireGuard"],
     visual: {
-      kind: "schema",
-      label: "Circuit d'une carte du kanban",
-      workflow: graph(
-        [
-          ["carte", "Carte", "demande", 13, 50],
-          ["plan", "Plan", "agent", 37.5, 16],
-          ["ok1", "Approbation", "humaine", 37.5, 84],
-          ["dev", "Développement", "espace isolé", 62.5, 50],
-          ["tests", "Relecture", "tests auto", 87, 16],
-          ["ok2", "Validation", "humaine", 87, 84],
-        ],
-        [
-          ["carte", "plan"],
-          ["plan", "ok1"],
-          ["ok1", "dev"],
-          ["dev", "tests"],
-          ["tests", "ok2"],
-        ],
-      ),
+      kind: "image",
+      src: "/projects/kanban-agents-illustration.svg",
+      width: 680,
+      height: 400,
+      alt: "Illustration d'un tableau kanban à trois colonnes (plan, en cours, fait) : une carte en cours montre l'agent actif, les outils appelés, la durée et le coût.",
     },
-    note: "Principe simplifié. Capture à venir.",
+    note: "Illustration avec des données fictives, pas une capture : l'application est en cours de développement.",
   },
   {
     id: "assistant-souverain",
@@ -108,6 +96,13 @@ export const mainProjects: Project[] = [
     summary:
       "Un assistant IA fermé pour une PME, sur un corpus fictif, avec un modèle local hébergé sur une infrastructure maîtrisée. La première brique est en place : une passerelle authentifiée vers le modèle. La recherche dans les mails et les fichiers, les citations de sources et le filtrage des documents par utilisateur restent à réaliser.",
     stack: ["Ollama", "Open WebUI", "FastAPI", "JWT", "RAG"],
+    cover: {
+      src: "/projects/assistant-souverain-illustration.jpg",
+      width: 1200,
+      height: 674,
+      alt: "",
+      credit: "Illustration : salle de serveurs, photo de Taylor Vick sur Unsplash (licence Unsplash).",
+    },
     visual: {
       kind: "schema",
       label: "Architecture de l'assistant souverain",
@@ -139,6 +134,13 @@ export const mainProjects: Project[] = [
     summary:
       "Pour un médecin ou un avocat qui veut utiliser un modèle d'IA sans lui confier de données identifiantes. La passerelle remplace noms, adresses et numéros par des jetons, envoie le texte masqué, puis remet les vraies valeurs dans la réponse. La table de correspondance reste chiffrée sur le poste. Cadrage fait, pas encore de code.",
     stack: ["Rust", "Chiffrement local", "API Claude"],
+    cover: {
+      src: "/projects/anon-gateway-illustration.jpg",
+      width: 1200,
+      height: 799,
+      alt: "",
+      credit: "Illustration : cadenas sur un clavier, photo de Sasun Bughdaryan sur Unsplash (licence Unsplash).",
+    },
     visual: {
       kind: "schema",
       label: "Principe de la passerelle de pseudonymisation",
