@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import WorkflowVisualizer from "@/components/demo/workflow-visualizer";
 import Reveal from "@/components/reveal";
 import ProjectAnimation from "@/components/project-animations";
+import Orbit from "@/components/orbit";
 import {
   familyApps,
   hermesTeams,
@@ -123,10 +126,35 @@ function Grid({ projects }: { projects: Project[] }) {
   );
 }
 
+function ProjectOrbit({ projects, label }: { projects: Project[]; label: string }) {
+  return (
+    <Orbit
+      items={projects}
+      label={label}
+      getKey={(project) => project.id}
+      getLabel={(project) => `${project.title}, ${project.status}, ${project.file}`}
+      renderTile={(project, { active, paused }) => (
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-border bg-surface px-2 py-2 font-mono text-[11px]">
+            <span>{project.file}</span><span className="text-primary-ink">{project.status}</span>
+          </div>
+          <h3 className="min-h-14 px-2 py-2 font-heading text-base font-semibold leading-5">{project.title}</h3>
+          {project.animation ? (
+            <ProjectAnimation kind={project.animation} frozen={!active || paused} />
+          ) : (
+            <div className="flex h-[220px] items-center bg-surface p-2"><div className="w-full"><ProjectVisual project={project} /></div></div>
+          )}
+        </div>
+      )}
+      renderDetail={(project) => <ProjectCard project={project} />}
+    />
+  );
+}
+
 export default function Projects() {
   return (
     <div className="flex flex-col gap-16">
-      <Grid projects={mainProjects} />
+      <ProjectOrbit projects={mainProjects} label="Projets principaux" />
 
       <div>
         <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -154,7 +182,7 @@ export default function Projects() {
           </figcaption>
         </figure>
         <div className="mt-8">
-          <Grid projects={hermesTeams} />
+          <ProjectOrbit projects={hermesTeams} label="Équipes Hermes" />
         </div>
       </div>
 

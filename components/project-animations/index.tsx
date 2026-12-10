@@ -56,13 +56,13 @@ const animations = {
   },
 };
 
-export default function ProjectAnimation({ kind }: { kind: keyof typeof animations }) {
+export default function ProjectAnimation({ kind, frozen = false }: { kind: keyof typeof animations; frozen?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
-  const moving = reducedMotion === false && inView && !paused;
+  const moving = reducedMotion === false && inView && !paused && !frozen;
   const { Component, label } = animations[kind];
 
   useEffect(() => {
@@ -76,12 +76,12 @@ export default function ProjectAnimation({ kind }: { kind: keyof typeof animatio
       <div role="img" aria-label={label} className="h-[158px]">
         <div aria-hidden="true" className="h-full text-[11px] leading-[14px]">
           {/* useInView is false during hydration, matching the static server render. */}
-          <Component phase={reducedMotion !== false || !inView ? 5 : step} moving={moving} />
+          <Component phase={frozen || reducedMotion !== false || !inView ? 5 : step} moving={moving} />
         </div>
       </div>
       <div className="flex h-11 items-center justify-between gap-2 text-[11px] text-muted-foreground">
         <span>Données fictives</span>
-        {reducedMotion === false && inView && (
+        {!frozen && reducedMotion === false && inView && (
           <button
             type="button"
             aria-label={`${paused ? "Reprendre" : "Mettre en pause"} l'animation ${kind}`}
