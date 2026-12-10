@@ -131,6 +131,21 @@ export default function Projects() {
           secrets, et tout envoi, publication, achat ou suppression attend ma
           validation sur Discord.
         </p>
+        <figure className="mt-8 max-w-4xl">
+          <div className="overflow-hidden rounded-lg border border-border">
+            <Image
+              src="/projects/hermes-agents.png"
+              width={1600}
+              height={985}
+              alt="Hermes Desktop, page Agents : liste des agents (analyste, automaticien, candidatures, chef-de-projet, coach-entretiens, courrier, juriste-dpo, linkedin, prospection…)."
+              sizes="(min-width: 1024px) 56rem, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-2 text-sm text-muted-foreground">
+            Capture de Hermes Desktop, la console des agents. Adresses réseau masquées.
+          </figcaption>
+        </figure>
         <div className="mt-8">
           <Grid projects={hermesTeams} />
         </div>
