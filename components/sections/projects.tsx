@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import WorkflowVisualizer from "@/components/demo/workflow-visualizer";
 import Reveal from "@/components/reveal";
+import ProjectAnimation from "@/components/project-animations";
 import {
   familyApps,
   hermesTeams,
@@ -11,6 +12,7 @@ import {
 
 function ProjectVisual({ project }: { project: Project }) {
   const { visual } = project;
+  if (!visual) return null;
   if (visual.kind === "image") {
     return (
       <div
@@ -69,20 +71,10 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="border-b border-border bg-surface p-4">
-        {project.cover && (
-          <figure className="mb-4">
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              width={project.cover.width}
-              height={project.cover.height}
-              sizes="(max-width: 1024px) 100vw, 560px"
-              className="h-36 w-full rounded-lg border border-border object-cover"
-            />
-            <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {project.cover.credit}
-            </figcaption>
-          </figure>
+        {project.animation && (
+          <div className={project.visual ? "mb-4" : undefined}>
+            <ProjectAnimation kind={project.animation} />
+          </div>
         )}
         <ProjectVisual project={project} />
         {project.note && (
