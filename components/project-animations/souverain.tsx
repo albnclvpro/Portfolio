@@ -9,7 +9,7 @@ const nodes = [["Passerelle", "JWT"], ["Recherche", "Documents autorisés"], ["M
 export default function Souverain({ phase, moving }: AnimationProps) {
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="flex items-center justify-between gap-1">
+      <div className="flex items-center justify-between gap-1 px-1.5">
         <span className="font-medium">Salarié</span>
         <motion.span initial={false} animate={{ x: phase === 0 ? 0 : phase < 4 ? 5 : -5 }} transition={{ duration: moving ? 0.4 : 0 }} className="text-primary-ink">
           {phase < 4 ? "Question →" : "← Réponse + sources"}

@@ -17,7 +17,7 @@ export default function Pseudonymisation({ phase, moving }: AnimationProps) {
         initial={false}
         animate={{ x: phase === 3 ? 8 : 0 }}
         transition={{ duration: moving ? 0.4 : 0 }}
-        className="min-h-[64px] rounded border border-border bg-muted p-2 font-mono leading-5"
+        className="mx-2 min-h-[64px] rounded border border-border bg-muted p-2 font-mono leading-5"
       >
         {phase >= 4 ? "Réponse : " : ""}
         <span className={valueClass}>{masked ? "[PATIENT_1]" : "Mme Martin"}</span>, née le{" "}
