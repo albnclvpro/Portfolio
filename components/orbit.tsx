@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { motion, useAnimationFrame, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 interface TileState {
@@ -44,7 +44,7 @@ function Tile({ angle, offset, radius, orbit, active, label, children, buttonRef
 }) {
   const radians = (rotation: number) => (offset - rotation) * Math.PI / 180;
   const x = useTransform(angle, (rotation) => Math.sin(radians(rotation)) * radius);
-  const y = useTransform(angle, (rotation) => Math.cos(radians(rotation)) * 40);
+  const y = useTransform(angle, (rotation) => Math.cos(radians(rotation)) * 56);
   const scale = useTransform(angle, (rotation) => 0.65 + 0.35 * (Math.cos(radians(rotation)) + 1) / 2);
   const opacity = useTransform(angle, (rotation) => 0.45 + 0.55 * (Math.cos(radians(rotation)) + 1) / 2);
   const rotateY = useTransform(angle, (rotation) => -Math.sin(radians(rotation)) * 18);
@@ -86,7 +86,9 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
   const detailRef = useRef<HTMLElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const focusNext = useRef(false);
-  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const pointer = useRef<{ x: number; y: number; angle: number; dragged: boolean } | null>(null);
+  const manual = useRef<{ from: number; to: number; elapsed: number; focus: boolean } | null>(null);
+  const speed = useRef(0);
   const lastSwipe = useRef(-Infinity);
   const detailId = useId();
   const inView = useInView(rootRef, { amount: 0.2 });
@@ -94,13 +96,14 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
   // The server snapshot keeps hydration static; the subscription also handles live changes.
   const mediaReduced = useSyncExternalStore(subscribeMotion, readMotion, serverMotion);
   const orbit = reducedMotion === false && !mediaReduced;
-  const [cursor, setCursor] = useState(0);
+  const [front, setFront] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [radius, setRadius] = useState(150);
   const [detailKey, setDetailKey] = useState<string | null>(null);
-  const active = wrap(cursor, items.length);
+  const active = wrap(front, items.length);
+  const step = items.length ? 360 / items.length : 360;
   const detail = items.find((item) => getKey(item) === detailKey);
   const angle = useMotionValue(0);
 
@@ -112,16 +115,37 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (items.length < 2 || !orbit || !inView || paused || hovered || focused || detailKey !== null) return;
-    const timer = window.setInterval(() => setCursor((value) => value + 1), 4000);
-    return () => window.clearInterval(timer);
-  }, [items.length, orbit, inView, paused, hovered, focused, detailKey]);
+  useMotionValueEvent(angle, "change", (value) => {
+    const nearest = wrap(Math.round(value / step), items.length);
+    if (nearest !== active) setFront(nearest);
+  });
 
   useEffect(() => {
-    const playback = animate(angle, items.length ? cursor * 360 / items.length : 0, { duration: orbit ? 0.8 : 0, ease: "easeInOut" });
-    return () => playback.stop();
-  }, [angle, cursor, items.length, orbit]);
+    if (!orbit) { manual.current = null; speed.current = 0; }
+  }, [orbit]);
+
+  useAnimationFrame((_time, delta) => {
+    if (!orbit || items.length < 2) return;
+    // Cap elapsed time so a hidden tab cannot produce a jump on returning.
+    const elapsed = Math.min(delta, 50);
+    if (pointer.current) { speed.current = 0; return; }
+    const transition = manual.current;
+    if (transition) {
+      speed.current = 0;
+      transition.elapsed += elapsed;
+      const progress = Math.min(1, transition.elapsed / 600);
+      const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+      angle.set(transition.from + (transition.to - transition.from) * eased);
+      if (progress === 1) {
+        manual.current = null;
+        if (transition.focus) buttons.current[wrap(Math.round(transition.to / step), items.length)]?.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (!inView || paused || hovered || focused || detailKey !== null) { speed.current = 0; return; }
+    speed.current += (1 - speed.current) * (1 - Math.exp(-elapsed / 250));
+    angle.set(angle.get() + elapsed * (360 / 35000) * speed.current);
+  });
 
   useEffect(() => {
     if (!orbit) {
@@ -129,7 +153,8 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
       const stage = stageRef.current;
       if (tile && stage) stage.scrollTo({ left: Math.max(0, tile.offsetLeft - (stage.clientWidth - tile.offsetWidth) / 2), behavior: "instant" });
     }
-    if (focusNext.current) {
+    const focusedTile = document.activeElement?.closest("[data-orbit-tile]");
+    if (focusNext.current || (focusedTile && rootRef.current?.contains(focusedTile))) {
       buttons.current[active]?.focus({ preventScroll: true });
       focusNext.current = false;
     }
@@ -139,10 +164,27 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
     if (detailKey !== null) detailRef.current?.focus({ preventScroll: true });
   }, [detailKey]);
 
-  const go = (delta: number, focus = false) => {
-    focusNext.current = focus;
+  const stop = () => {
+    manual.current = null;
+    speed.current = 0;
+  };
+  const settle = (target: number, focus = false) => {
     setDetailKey(null);
-    setCursor((value) => value + delta);
+    speed.current = 0;
+    if (orbit) manual.current = { from: angle.get(), to: target, elapsed: 0, focus };
+    else {
+      manual.current = null;
+      focusNext.current = focus;
+      angle.set(target);
+      if (focus && wrap(Math.round(target / step), items.length) === active) buttons.current[active]?.focus({ preventScroll: true });
+    }
+  };
+  const go = (delta: number, focus = false) => {
+    settle((Math.round(angle.get() / step) + delta) * step, focus);
+  };
+  const select = (index: number, focus = false) => {
+    // Choose the closest equivalent angle, including across the end of the ring.
+    settle(index * step + 360 * Math.round((angle.get() - index * step) / 360), focus);
   };
   const close = () => {
     setDetailKey(null);
@@ -159,9 +201,12 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
       aria-label={label}
       tabIndex={0}
       className="min-w-0 max-w-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") { stop(); setHovered(true); } }}
       onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
-      onFocusCapture={() => setFocused(true)}
+      onFocusCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) stop();
+        setFocused(true);
+      }}
       onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && detailKey !== null) { event.preventDefault(); close(); return; }
@@ -178,13 +223,39 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
         style={{ touchAction: "pan-y" }}
         onPointerDown={(event) => {
           if (event.pointerType === "mouse") return;
-          pointer.current = { x: event.clientX, y: event.clientY };
+          stop();
+          pointer.current = { x: event.clientX, y: event.clientY, angle: angle.get(), dragged: false };
         }}
-        onPointerCancel={() => { pointer.current = null; }}
+        onPointerMove={(event) => {
+          const start = pointer.current;
+          if (!start || !orbit) return;
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          if (!start.dragged && (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy))) return;
+          start.dragged = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          angle.set(start.angle - dx * 180 / (Math.PI * Math.max(radius, 1)));
+        }}
+        onPointerCancel={(event) => {
+          const dragged = pointer.current?.dragged;
+          pointer.current = null;
+          if (dragged) {
+            lastSwipe.current = event.timeStamp;
+            settle(Math.round(angle.get() / step) * step);
+          }
+        }}
         onPointerUp={(event) => {
           const start = pointer.current;
           pointer.current = null;
           if (!start) return;
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+          if (orbit) {
+            if (start.dragged) {
+              lastSwipe.current = event.timeStamp;
+              settle(Math.round(angle.get() / step) * step, !!document.activeElement?.closest("[data-orbit-tile]"));
+            }
+            return;
+          }
           const dx = event.clientX - start.x;
           const dy = event.clientY - start.y;
           if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
@@ -206,12 +277,8 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
             buttonRef={(node) => { buttons.current[index] = node; }}
             onSelect={(timeStamp) => {
               if (timeStamp - lastSwipe.current < 400) return;
-              if (index === active) setDetailKey(getKey(item));
-              else {
-                let delta = wrap(index - active, items.length);
-                if (delta > items.length / 2) delta -= items.length;
-                go(delta, true);
-              }
+              if (index === active) { stop(); setDetailKey(getKey(item)); }
+              else select(index, true);
             }}
           >
             {renderTile(item, { active: index === active, paused })}
@@ -223,12 +290,12 @@ export default function Orbit<T>({ items, label, getKey, getLabel, renderTile, r
         <button type="button" className={controlClass} aria-label={`Précédent : ${label}`} disabled={items.length < 2} onClick={() => go(-1)}>Précédent</button>
         <span className="min-w-10 text-center font-mono text-xs" aria-live={paused || focused || hovered || !orbit ? "polite" : "off"} aria-atomic="true">{active + 1} / {items.length}</span>
         <button type="button" className={controlClass} aria-label={`Suivant : ${label}`} disabled={items.length < 2} onClick={() => go(1)}>Suivant</button>
-        <button type="button" className={controlClass} aria-label={`${paused ? "Reprendre" : "Mettre en pause"} : ${label}`} aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? "Reprendre" : "Pause"}</button>
+        <button type="button" className={controlClass} aria-label={`${paused ? "Reprendre" : "Mettre en pause"} : ${label}`} aria-pressed={paused} onClick={() => { stop(); setPaused((value) => !value); }}>{paused ? "Reprendre" : "Pause"}</button>
       </div>
       {items.length <= 8 && (
         <div className="flex flex-wrap justify-center" aria-label="Choisir une tuile">
           {items.map((item, index) => (
-            <button key={getKey(item)} type="button" className="flex size-11 items-center justify-center rounded focus-visible:outline-2 focus-visible:outline-primary" aria-label={`Afficher ${getLabel(item)}`} aria-current={index === active ? "true" : undefined} onClick={() => go(index - active)}>
+            <button key={getKey(item)} type="button" className="flex size-11 items-center justify-center rounded focus-visible:outline-2 focus-visible:outline-primary" aria-label={`Afficher ${getLabel(item)}`} aria-current={index === active ? "true" : undefined} onClick={() => select(index)}>
               <span aria-hidden="true" className={`size-2 rounded-full ${index === active ? "bg-primary" : "bg-muted border border-border"}`} />
             </button>
           ))}

@@ -21,12 +21,12 @@ export default function Kanban({ phase, moving }: AnimationProps) {
         </div>
       </div>
       <div className="min-h-0 min-w-0 rounded bg-muted p-1"><p className="font-medium">En cours</p></div>
-      <div className="grid min-h-0 min-w-0 grid-rows-[14px_80px_20px_20px] gap-1 rounded bg-muted p-1">
+      <div className="grid min-h-0 min-w-0 grid-rows-[14px_52px_34px_34px] gap-1 rounded bg-muted p-1">
         <p className="font-medium">Fait</p>
         {/* Reserve the arrival area even while the agent is in progress. */}
         <div />
-        <p className="rounded border border-border bg-card px-1 py-0.5 text-muted-foreground">Pagination API</p>
-        <p className="rounded border border-border bg-card px-1 py-0.5 text-muted-foreground">Fiche produit</p>
+        <p className="rounded border border-border bg-card px-1 py-0.5 text-muted-foreground">Pagination<br />API</p>
+        <p className="rounded border border-border bg-card px-1 py-0.5 text-muted-foreground">Fiche<br />produit</p>
       </div>
       <motion.div
         initial={false}
@@ -34,8 +34,8 @@ export default function Kanban({ phase, moving }: AnimationProps) {
         transition={{ duration: moving ? 0.7 : 0, ease: "easeInOut" }}
         className="absolute left-[calc((100%+4px)/3)] top-[22px] w-[calc((100%-8px)/3)] px-1"
       >
-        <div className={`rounded border border-primary bg-card p-1 ${done ? "h-20" : ""}`}>
-          <p className="font-medium">Panier : codes promo</p>
+        <div className={`rounded border border-primary bg-card p-1 ${done ? "h-[52px]" : ""}`}>
+          <p className="font-medium">{done ? "Promos" : "Panier : codes promo"}</p>
           <p className="text-primary-ink">codex</p>
           {!done && <p>Agent actif</p>}
           {!done && <p className="text-muted-foreground">{phase < 2 ? "cart.ts" : phase < 3 ? "promo.ts" : "npm test"}</p>}

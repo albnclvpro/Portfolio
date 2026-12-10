@@ -61,3 +61,17 @@ Les titres, les textes d'introduction et la capture Hermes ne bougent pas.
 - `gitleaks detect --no-git -s components`
 
 Ensuite, commit sur `agent/codex/animations-cartes` avec cette spec. Ni push ni fusion.
+
+## Révision 1 (2026-12-10, retour d'Alban : « elles ne gravitent pas comme un carrousel »)
+
+La rotation par sauts toutes les 4 s est remplacée par une **rotation continue**, comme un manège vu de face.
+
+- L'angle de l'anneau avance en continu (une `useMotionValue` pilotée par `useAnimationFrame`), à environ un tour complet en 30 à 40 s. Les tuiles se répartissent régulièrement sur l'anneau.
+- La position, l'échelle, l'opacité, le z-index et une légère rotation Y (perspective CSS) se calculent à chaque image à partir de l'angle de chaque tuile. Toutes les tuiles restent visibles autour de l'anneau. Celles du fond sont petites, estompées et derrière les autres.
+- La tuile de devant est celle qui est la plus proche de l'avant. Elle seule est cliquable pour « Voir les détails » et reçoit le focus. Le compteur « 2 / 6 » et les points suivent cette tuile.
+- Le survol, le focus et le bouton Pause figent l'anneau à l'endroit où il se trouve, sans saut. La rotation reprend en douceur.
+- Précédent, Suivant, un clic sur une tuile du fond ou un clic sur un point font tourner l'anneau en animation (~0,6 s) jusqu'à ce que la tuile choisie soit devant. La rotation reprend ensuite.
+- Sur mobile, le glissement du doigt fait tourner l'anneau directement, et le lâcher se cale sur la tuile la plus proche.
+- En mouvement réduit, rien ne change par rapport à la version actuelle.
+- Les animations internes des tuiles restent figées, sauf celle de la tuile de devant.
+- Pas de `npm run build` dans le bac à sable : Claude le lance. Lancer `tsc` et `lint` seulement.
