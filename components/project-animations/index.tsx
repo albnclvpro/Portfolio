@@ -5,6 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import Pseudonymisation from "./pseudonymisation";
 import Souverain from "./souverain";
 import Kanban from "./kanban";
+import HermesEmploi from "./hermes-emploi";
+import HermesPilotage from "./hermes-pilotage";
+import HermesLinkedin from "./hermes-linkedin";
+import HermesShorts from "./hermes-shorts";
+import HermesVieCourante from "./hermes-vie-courante";
+import HermesExperts from "./hermes-experts";
 
 export interface AnimationProps {
   phase: number;
@@ -23,6 +29,30 @@ const animations = {
   kanban: {
     Component: Kanban,
     label: "Tableau fictif : un agent développe une carte, ses 24 tests passent et la carte rejoint la colonne Fait.",
+  },
+  "hermes-emploi": {
+    Component: HermesEmploi,
+    label: "Exemple fictif : les offres sont triées, deux sont retenues et un brouillon arrive sur Discord ; la candidature n'est envoyée qu'après validation d'Alban.",
+  },
+  "hermes-pilotage": {
+    Component: HermesPilotage,
+    label: "Semaine fictive : l'agent prépare le brief du lundi, les décisions chaque soir et le bilan du vendredi ; il signale un projet en sommeil et Alban décide de le relancer ou de l'archiver.",
+  },
+  "hermes-linkedin": {
+    Component: HermesLinkedin,
+    label: "Exemple fictif : un agent rédige un post, l'analyse propose une accroche plus courte et le post n'est publié qu'après validation d'Alban.",
+  },
+  "hermes-shorts": {
+    Component: HermesShorts,
+    label: "Exemple fictif : une idée de vidéo cite deux sources, le vérificateur contrôle trois affirmations et retire celle sans source avant le montage soumis à validation humaine.",
+  },
+  "hermes-vie-courante": {
+    Component: HermesVieCourante,
+    label: "Exemple fictif : une facture devient un rappel le 15, une newsletter est archivée et une invitation devient une sortie proposée samedi ; le résumé rejoint le salon Discord pour Alban.",
+  },
+  "hermes-experts": {
+    Component: HermesExperts,
+    label: "Exemple fictif, sans valeur de conseil juridique : une équipe demande combien de temps conserver un CV ; parmi les experts, seul le juriste DPO s'active et renvoie un avis à l'équipe.",
   },
 };
 

@@ -38,7 +38,16 @@ export interface Project {
   visual?: ProjectVisual;
   /** Légende sous le visuel. */
   note?: string;
-  animation?: "pseudonymisation" | "souverain" | "kanban";
+  animation?:
+    | "pseudonymisation"
+    | "souverain"
+    | "kanban"
+    | "hermes-emploi"
+    | "hermes-pilotage"
+    | "hermes-linkedin"
+    | "hermes-shorts"
+    | "hermes-vie-courante"
+    | "hermes-experts";
 }
 
 type NodeSpec = [id: string, label: string, sublabel: string, x: number, y: number];
@@ -151,6 +160,7 @@ export const mainProjects: Project[] = [
 export const hermesTeams: Project[] = [
   {
     id: "hermes-emploi",
+    animation: "hermes-emploi",
     file: "equipe_emploi.md",
     title: "Emploi",
     status: "en production",
@@ -181,6 +191,7 @@ export const hermesTeams: Project[] = [
   },
   {
     id: "hermes-pilotage",
+    animation: "hermes-pilotage",
     file: "equipe_pilotage.md",
     title: "Pilotage",
     status: "en production",
@@ -207,6 +218,7 @@ export const hermesTeams: Project[] = [
   },
   {
     id: "hermes-linkedin",
+    animation: "hermes-linkedin",
     file: "equipe_linkedin.md",
     title: "LinkedIn",
     status: "en cours",
@@ -233,6 +245,7 @@ export const hermesTeams: Project[] = [
   },
   {
     id: "hermes-shorts",
+    animation: "hermes-shorts",
     file: "equipe_shorts.md",
     title: "Shorts",
     status: "prototype",
@@ -259,6 +272,7 @@ export const hermesTeams: Project[] = [
   },
   {
     id: "hermes-vie-courante",
+    animation: "hermes-vie-courante",
     file: "equipe_vie_courante.md",
     title: "Vie courante",
     status: "prototype",
@@ -285,6 +299,7 @@ export const hermesTeams: Project[] = [
   },
   {
     id: "hermes-experts",
+    animation: "hermes-experts",
     file: "equipe_experts.md",
     title: "Experts",
     status: "à la demande",
