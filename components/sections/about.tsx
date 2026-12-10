@@ -1,21 +1,29 @@
+import { Briefcase, GraduationCap, Scale, Server, ShieldCheck } from "lucide-react";
+import AnimatedIcon, { type IconMovement } from "@/components/animated-icon";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/sections/section-heading";
 
 const timeline = [
   {
     period: "2020 — 2025",
+    icon: Server,
+    movement: "server" as IconMovement,
     title: "Administrateur systèmes & réseaux",
     detail:
       "Six ans en production, de la PME au groupe de 500 serveurs : Windows et Linux, Azure AD, Fortinet, sauvegardes Veeam immuables, PRA et migrations de datacenter.",
   },
   {
     period: "2025 — janv. 2027",
+    icon: GraduationCap,
+    movement: "graduation" as IconMovement,
     title: "Spécialisation IA & no-code",
     detail:
       "Formation Oreegami, chef de projet IA & no-code (RNCP niveau 6) : n8n, Make, LLM, RAG, conformité RGPD et AI Act.",
   },
   {
     period: "janv. — oct. 2026",
+    icon: Briefcase,
+    movement: "briefcase" as IconMovement,
     title: "Responsable IA & automatisation, TalcoLR",
     detail:
       "En alternance. Assistant RAG d'appels d'offres pour les commerciaux : environ 60 % de temps gagné par réponse. Chatbot vocal de rapports de fin d'intervention pour les techniciens.",
@@ -25,16 +33,22 @@ const timeline = [
 const pillars = [
   {
     title: "Fiabilité de prod",
+    icon: Server,
+    movement: "server" as IconMovement,
     detail:
       "Un workflow, ça se surveille, ça se documente et ça prévoit l'échec. Des réflexes hérités de six ans de production.",
   },
   {
     title: "Culture réseau & sécurité",
+    icon: ShieldCheck,
+    movement: "shield" as IconMovement,
     detail:
       "Webhooks, API, authentification, cloisonnement : je sais ce qui transite, où, et qui y accède.",
   },
   {
     title: "Conformité par défaut",
+    icon: Scale,
+    movement: "balance" as IconMovement,
     detail:
       "RGPD et AI Act intégrés dès la conception, avec des modèles locaux ou souverains quand les données le demandent.",
   },
@@ -62,7 +76,10 @@ export default function About() {
                 <p className="font-mono text-xs text-muted-foreground">
                   {item.period}
                 </p>
-                <h3 className="mt-1 font-heading text-lg font-semibold tracking-tight">
+                <h3 className="mt-1 flex items-start gap-2.5 font-heading text-lg font-semibold tracking-tight">
+                  <AnimatedIcon movement={item.movement} className="mt-1">
+                    <item.icon className="size-5" />
+                  </AnimatedIcon>
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -80,7 +97,9 @@ export default function About() {
               className="rounded-xl border border-border bg-card p-5"
             >
               <h3 className="flex items-center gap-2.5 font-heading text-base font-semibold tracking-tight">
-                <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+                <AnimatedIcon movement={pillar.movement}>
+                  <pillar.icon className="size-5" />
+                </AnimatedIcon>
                 {pillar.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

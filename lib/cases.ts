@@ -1,3 +1,4 @@
+import type { IconMovement } from "@/components/animated-icon";
 import type { WorkflowDefinition } from "@/lib/workflows";
 
 /**
@@ -12,6 +13,8 @@ export interface CaseStudy {
   /** Nom du « fichier » affiché dans la barre de titre. */
   file: string;
   title: string;
+  icon: "rss" | "bot" | "paw" | "chart" | "heart" | "server" | "dashboard";
+  movement: IconMovement;
   /** Mention d'état affichée en couleur d'accent. */
   status: string;
   summary: string;
@@ -41,6 +44,8 @@ function graph(nodes: NodeSpec[], edges: [string, string][]): WorkflowDefinition
 export const cases: CaseStudy[] = [
   {
     id: "veille-ia",
+    icon: "rss",
+    movement: "rss",
     file: "veille_ia.md",
     title: "Veille IA automatisée, du flux au contenu",
     status: "réalisé",
@@ -73,6 +78,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "equipe-agents",
+    icon: "bot",
+    movement: "bot",
     file: "equipe_agents.md",
     title: "Équipe d'agents IA encadrés",
     status: "en service",
@@ -107,6 +114,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "petite-structure",
+    icon: "paw",
+    movement: "paw",
     file: "petite_structure.md",
     title: "Automatiser une petite structure",
     status: "en activité",
@@ -138,6 +147,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "pilotage-stocks",
+    icon: "chart",
+    movement: "chart",
     file: "pilotage_stocks.md",
     title: "Pilotage de stocks et de budget",
     status: "cas de formation",
@@ -169,6 +180,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "suivi-sensible",
+    icon: "heart",
+    movement: "heart",
     file: "suivi_quotidien.md",
     title: "Un outil de suivi pour un contexte sensible",
     status: "utilisé en vrai",
@@ -199,6 +212,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "hebergement",
+    icon: "server",
+    movement: "server",
     file: "hebergement_maitrise.md",
     title: "Héberger ses propres services",
     status: "en exploitation",
@@ -228,6 +243,8 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "tableau-agents",
+    icon: "dashboard",
+    movement: "dashboard",
     file: "tableau_de_bord_agents.md",
     title: "Voir les agents IA travailler",
     status: "maquette fonctionnelle",
